@@ -1,0 +1,37 @@
+import pandas as pd
+import numpy as np
+
+data = {
+    'index': [1, 2, 3, 4, 5, 6, 7, 8],
+    'CPU usage(%)': [35, 42, 85, 90, 45, 50, 55, 88],
+    'Status': ['up', 'up', 'down', 'down',
+               'up', 'up', 'up', 'down']
+}
+df = pd.DataFrame(data)
+print("Original Dataset:")
+print(df)
+
+cpu_array = df['CPU usage(%)'].to_numpy()
+print("\nNumPy Array:")
+print(cpu_array)
+mean = np.mean(cpu_array)
+print("\nMean CPU Usage:", mean)
+std = np.std(cpu_array)
+print("Standard Deviation:", round(std, 2))
+greater_readings = cpu_array[cpu_array > mean]
+
+print("\nCPU readings greater than mean:")
+print(greater_readings)
+count = np.count_nonzero(cpu_array > mean)
+print("\nCount of readings greater than mean:", count)
+
+
+max_cpu = df['CPU usage(%)'].max()
+highest_cpu = df[df['CPU usage(%)'] == max_cpu]
+print("\nInterval with Highest CPU Usage:")
+print(highest_cpu[['index', 'CPU usage(%)', 'Status']])
+df['Previous Status'] = df['Status'].shift(1)
+status_changes = df[df['Status'] != df['Previous Status']]
+status_changes = status_changes.iloc[1:]
+print("\nIntervals Where Status Changes:")
+print(status_changes[['index', 'Previous Status', 'Status']])
