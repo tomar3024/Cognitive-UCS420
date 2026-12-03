@@ -11,6 +11,7 @@ df = pd.DataFrame(data)
 print("Original Dataset:")
 print(df)
 
+
 cpu_array = df['CPU usage(%)'].to_numpy()
 print("\nNumPy Array:")
 print(cpu_array)
